@@ -1,0 +1,81 @@
+{
+  "name": "constructC_TDNA1_RUBY",
+  "description": "RubyBarley construct C, T-DNA 1: betalain cassette",
+  "protocol": {
+    "chassis": "hordeum_vulgare",
+    "method": "agrobacterium_immature_embryo",
+    "target_events": 15
+  },
+  "domesticate": [
+    "BsaI",
+    "BbsI"
+  ],
+  "domesticate_note": "ASSUMPTION, not sourced (ABAI L001). CoSE_RubyBarley docs/01_CONSTRUCT_DESIGN.md section 7 specifies 'Golden Gate / MoClo, level 2' but names no enzyme. BsaI and BbsI are the standard MoClo level 0->1 and 1->2 pair; confirm against the actual kit and the pBRACT backbone before ordering. If the kit differs, change this list - it is the only thing that decides which sites block the order.",
+  "parts": {
+    "CYP76AD1": {
+      "accession": "KU644144.1",
+      "expect_bp": 1494,
+      "role": "CDS",
+      "organism": "Beta vulgaris subsp. cicla",
+      "note": "Tyrosine -> L-DOPA -> cyclo-DOPA. First enzyme of the RUBY cassette."
+    },
+    "DODA1": {
+      "accession": "HQ656027.1",
+      "expect_bp": 1161,
+      "role": "CDS",
+      "organism": "Beta vulgaris cv. W357B",
+      "note": "4,5-DOPA dioxygenase extradiol. L-DOPA -> betalamic acid."
+    },
+    "cDOPA5GT": {
+      "accession": "AB182643.1",
+      "expect_bp": 1663,
+      "role": "CDS",
+      "organism": "Mirabilis jalapa",
+      "note": "cyclo-DOPA 5-O-glucosyltransferase. Glucosylation step."
+    }
+  },
+  "unresolved": {
+    "LB_RB_borders": "T-DNA left/right borders. Backbone-specific; take from the chosen vector record.",
+    "OsACTIN1_promoter": "Rice actin-1 promoter + intron. NCBI returns mRNA/CDS records, not the promoter region used in monocot vectors.",
+    "F2A_linker": "Short synthetic peptide linker. Must be taken from the construct it is used in, not reconstructed.",
+    "tNOS": "Nopaline synthase terminator. Needs a vector accession."
+  },
+  "elements": [
+    [
+      "LB_RB_borders",
+      "LB - T-DNA left border"
+    ],
+    [
+      "OsACTIN1_promoter",
+      "OsACTIN1 promoter + intron"
+    ],
+    [
+      "CYP76AD1",
+      "CYP76AD1 CDS"
+    ],
+    [
+      "F2A_linker",
+      "F2A self-cleaving peptide"
+    ],
+    [
+      "DODA1",
+      "DODA1 CDS"
+    ],
+    [
+      "F2A_linker",
+      "F2A self-cleaving peptide"
+    ],
+    [
+      "cDOPA5GT",
+      "cyclo-DOPA 5-O-glucosyltransferase CDS"
+    ],
+    [
+      "tNOS",
+      "nopaline synthase terminator"
+    ],
+    [
+      "LB_RB_borders",
+      "RB - T-DNA right border"
+    ]
+  ]
+}

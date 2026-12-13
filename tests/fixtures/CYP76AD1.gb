@@ -1,0 +1,63 @@
+LOCUS       KU644144                1494 bp    mRNA    linear   PLN 22-FEB-2017
+DEFINITION  Beta vulgaris subsp. cicla CYP76AD1 mRNA, complete cds.
+ACCESSION   KU644144
+VERSION     KU644144.1
+KEYWORDS    .
+SOURCE      Beta vulgaris subsp. cicla
+  ORGANISM  Beta vulgaris subsp. cicla
+            Eukaryota; Viridiplantae; Streptophyta; Embryophyta; Tracheophyta;
+            Spermatophyta; Magnoliopsida; eudicotyledons; Gunneridae;
+            Pentapetalae; Caryophyllales; Amaranthaceae; Betoideae; Beta.
+REFERENCE   1  (bases 1 to 1494)
+  AUTHORS   Yu,Z.-H., Han,Y.-N. and Xiao,X.-G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-JAN-2016) State Key Laboratory of Plant Physiology
+            and Biochemistry, China Agricultural University, No. 2,
+            Yuan-Ming-Yuan West Road, Haidian District, Beijing 100193, China
+FEATURES             Location/Qualifiers
+     source          1..1494
+                     /organism="Beta vulgaris subsp. cicla"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:1527200"
+     CDS             1..1494
+                     /note="BvcCYP76AD1"
+                     /codon_start=1
+                     /product="CYP76AD1"
+                     /protein_id="AQS22859.1"
+                     /translation="MDHATLAMILAIWFISFHFIKLLFSQQTTKLLPPGPKPLPIIGN
+                     ILEVGKKPHRSFANLAKIHGPLISLRLGSVTTIVVSSADVAKEMFLKKDHPLSNRTIP
+                     NSVTAGDHHKLTMSWLPVSPKWRNFRKITAVHLLSPQRLDACQTFRHAKVQQLYEYVQ
+                     ECAQKGQAVDIAKAAFTTSLNLLSKLFFSVELAHHKSQTSQEFKELIWNIMEDIGKPN
+                     YADYFPILGCVDPSGIRRRLACSFDKLIAVFQSIICERLAPDSSTATTTTTDDVLDVL
+                     LQLFKQNELTMGEINHLLVDIFDAGTDTTSSTFEWVMAELIRNPEMMEKAQEEXKQVL
+                     GKDKQIQESDIINLPYSQAIIKETLRLHPPTVFLLPRKADTDVELYGYIVPKDAQILV
+                     NLWAIGRDPNAWQNADIFSPERFIGCEIDVKGRDFGLLPFRAGRRICPGMNLAIRMLT
+                     LMLATLLQFFNWKLEGDISPKDLDMDEKFGIALQKTKPLKLIPIPRY"
+ORIGIN      
+        1 atggatcatg caacattagc aatgatacta gccatttggt tcatttcttt tcatttcata
+       61 aaattacttt ttagccaaca aactaccaaa cttcttcctc ctggtccaaa accattgcca
+      121 ataattggca acatcttaga agttggtaaa aaacctcatc gttcatttgc taatcttgct
+      181 aaaattcacg gccctttaat atcgttacgt ctaggaagtg taacaactat tgttgtatca
+      241 tcagcagatg tagctaaaga aatgttctta aaaaaagacc accctctttc taaccgtact
+      301 attcctaatt ctgtcacggc cggtgaccac cataaactta ccatgtcgtg gttgccggtt
+      361 tcgccgaaat ggcggaattt tcgtaagatt acagccgtcc atttgctttc tcctcaaaga
+      421 cttgatgctt gccaaacctt tcgccatgcg aaggtgcaac agctttatga atatgtgcaa
+      481 gaatgtgcac aaaaaggcca agctgttgat attgccaaag ctgcatttac tacctccctt
+      541 aatttgttat ctaaactatt tttttcagtg gaattagccc accataaatc acaaacttct
+      601 caagagttta aggaactaat atggaacatt atggaagata ttgggaaacc taactatgct
+      661 gattattttc ctattttagg ctgtgttgat ccatcaggta ttcgacgaag attagcatgt
+      721 agttttgaca agttgattgc agtttttcag agtataatat gtgaaaggct tgcgcctgat
+      781 tcttcaactg caacaacaac gacgactgat gatgtgctag acgttcttct tcagctcttc
+      841 aaacaaaatg agctcactat gggcgagatt aaccatttgc tcgtcgacat ttttgatgct
+      901 ggaacagaca ctacatcaag tacttttgag tgggtcatgg cagagttaat taggaatcct
+      961 gaaatgatgg aaaaggctca agaagaawtt aagcaagtat taggcaaaga taaacaaatt
+     1021 caggaatcag acattattaa cctaccttac tcacaagcca ttatcaaaga aactttgcga
+     1081 ctacatccac caactgtatt tcttttgcct cgtaaagccg acactgatgt tgaactatat
+     1141 ggttatattg tgcctaaaga tgcacaaata cttgttaact tatgggctat tggaagagat
+     1201 cctaatgcct ggcaaaatgc tgatattttt tcgcccgaaa gatttatagg gtgtgaaatt
+     1261 gatgtcaaag gaagagattt tggactctta ccttttagag ctggaagaag gatatgtcct
+     1321 gggatgaatt tggccattag aatgttaact ttgatgctag ctactttgct tcaattcttc
+     1381 aattggaagc ttgaaggaga cataagtcca aaagacttag acatggatga gaaatttggg
+     1441 attgcgttac aaaagacaaa gcctttaaaa cttattccaa tacctaggta ttga
+//
+

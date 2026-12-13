@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConstructForge — Sourced Construct Design</title>
+<meta name="description" content="Design tooling for plant transformation constructs: sourced parts, gap-honest assembly, restriction screening and a screening funnel that refuses to guess.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cose-theme.css">
+<link rel="stylesheet" href="css/constructforge-report.css">
+<style>
+  .cf-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0; }
+  .cf-step { background:var(--bg-card); border:1px solid var(--border-light); border-radius:8px; padding:13px 14px; }
+  .cf-step .n { font-family:var(--font-mono); font-size:11px; color:var(--cose-accent); font-weight:600; }
+  .cf-step .t { font-weight:600; margin:3px 0 4px; font-size:13.5px; }
+  .cf-step .d { font-size:12px; color:var(--text-muted); line-height:1.5; }
+  .verdict { display:inline-block; padding:2px 8px; border-radius:11px; font-size:11px; font-weight:600; }
+  .verdict.ok { background:rgba(16,185,129,0.14); color:#047857; }
+  .verdict.no { background:rgba(239,68,68,0.14); color:#B91C1C; }
+  [data-theme="dark"] .verdict.ok { color:#34D399; }
+  [data-theme="dark"] .verdict.no { color:#F87171; }
+  .scroll { max-height:460px; overflow:auto; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-brand">
+    <div class="brand-title">CoSE <span>ConstructForge</span></div>
+    <span class="brand-badge">Construct design tooling</span>
+    <span class="brand-badge warn">Design stage — nothing synthesised</span>
+  </div>
+  <div class="header-controls">
+    <a class="export-btn" href="plasmid-viewer.html" style="text-decoration:none">Sequence viewer →</a>
+    <button class="theme-toggle-btn" id="theme-toggle"><span id="theme-icon">🌙 Dark</span></button>
+  </div>
+</header>
+
+<div class="app-container">
+  <aside class="sidebar">
+    <div class="nav-group-title">Overview</div>
+    <a class="nav-item active" data-view="exec"><span>What it is</span></a>
+    <a class="nav-item" data-view="refusals"><span>Why it refuses</span></a>
+
+    <div class="nav-group-title">Design</div>
+    <a class="nav-item" data-view="construct"><span>Construct</span></a>
+    <a class="nav-item" data-view="enzymes"><span>Restriction screen</span></a>
+    <a class="nav-item" data-view="funnel"><span>Screening funnel</span></a>
+
+    <div class="nav-group-title">Sequences</div>
+    <a class="nav-item" href="plasmid-viewer.html"><span>Plasmid viewer</span></a>
+
+    <div class="nav-group-title">Governance</div>
+    <a class="nav-item" data-view="evidence"><span>Evidence &amp; provenance</span></a>
+    <a class="nav-item" data-view="limits"><span>Limits &amp; status</span></a>
+
+    <div class="sidebar-foot">
+      <span id="foot-generated"></span>
+    </div>
+  </aside>
+
+  <main class="main-viewport">
+
+  <section class="view active" id="view-exec">
+    <h1 class="view-title">Sourced construct design</h1>
+    <p class="view-sub">Fetch parts by accession, assemble them with every unresolved element left visible,
+    screen for the restriction sites that would block assembly, and compute a screening funnel only from
+    sourced figures.</p>
+
+    <div class="cf-flow">
+      <div class="cf-step"><div class="n">01</div><div class="t">Parts registry</div>
+        <div class="d">Fetch by accession, verify the length against the record, keep IUPAC codes and report them.</div></div>
+      <div class="cf-step"><div class="n">02</div><div class="t">Gap-honest assembly</div>
+        <div class="d">An element nobody has sourced becomes a marked <code>assembly_gap</code>, never silent sequence.</div></div>
+      <div class="cf-step"><div class="n">03</div><div class="t">Restriction screen</div>
+        <div class="d">Both strands, IUPAC-aware. Declared enzymes block order-readiness.</div></div>
+      <div class="cf-step"><div class="n">04</div><div class="t">Screening funnel</div>
+        <div class="d">Computed from sourced efficiencies, or refused outright.</div></div>
+      <div class="cf-step"><div class="n">05</div><div class="t">Order-readiness</div>
+        <div class="d">What still blocks synthesis, in writing, with a non-zero exit code.</div></div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-head">What it is not</div>
+      <p>Not a sequence editor, not an alignment tool, not a LIMS. Those are solved elsewhere and solved
+      better. The scope is locked to the five steps above in <code>constructforge/__init__.py</code>.</p>
+    </div>
+
+    <h2 class="sec-title">Why this exists</h2>
+    <p>It generalises the one-off scripts written for <strong>CoSE RubyBarley</strong> into a tool that works
+    for any construct and any chassis. The proof that it is a generalisation rather than a rewrite: given a
+    spec file, it reproduces RubyBarley's hand-assembled T-DNA <strong>byte for byte</strong>, and the test
+    suite pins that checksum.</p>
+    <p>It also carries <strong>no regulatory exposure of its own</strong> — it designs, it does not transform —
+    which is why it was built before the biology programmes it supports.</p>
+  </section>
+
+  <section class="view" id="view-refusals">
+    <h1 class="view-title">Why it refuses</h1>
+    <p class="view-sub">Two behaviours look like bugs and are the point of the tool.</p>
+
+    <h2 class="sec-title">An unsourced protocol produces no funnel at all</h2>
+    <p>A partial funnel would understate how much input material is needed by exactly the factor nobody can
+    quantify. And <strong>a number with a caveat attached survives being copied into a budget</strong> — the
+    caveat does not travel with it. So no number is produced.</p>
+    <pre class="code">$ python3 cli.py funnel --chassis arabidopsis_thaliana --method agrobacterium_floral_dip
+REFUSED: arabidopsis_thaliana/agrobacterium_floral_dip is not fully sourced.
+
+Missing stages:
+  - transformation (Independent transformants per dipped plant...)
+  - single_insertion (Fraction of primary transformants carrying a single T-DNA locus)</pre>
+    <p class="muted">Exit code <code>3</code>, distinct from both success and error: a refusal is a real answer.</p>
+
+    <h2 class="sec-title">An incomplete construct exits non-zero</h2>
+    <p><code>build</code> returns <code>1</code> while any gap, ambiguous base or forbidden restriction site
+    remains, so no pipeline can green-light ordering a construct that is not ready to order.</p>
+
+    <div class="callout">
+      <div class="callout-head">An unrun check is not a passed check</div>
+      <p>If a spec declares no enzymes, the restriction screen does not run, and the report says exactly that
+      rather than printing a clean result. Which enzyme matters depends on the assembly method, so guessing
+      one would block orders for no stated reason.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-construct">
+    <h1 class="view-title">Construct</h1>
+    <p class="view-sub">The worked example, built from <code>specs/rubybarley_tdna1.json</code>.</p>
+    <div id="construct-cards"></div>
+    <p class="muted">Open any of these in the <a href="plasmid-viewer.html">sequence viewer</a> for the feature
+    map, ORFs, restriction sites and in-silico PCR.</p>
+  </section>
+
+  <section class="view" id="view-enzymes">
+    <h1 class="view-title">Restriction screen</h1>
+    <p class="view-sub">A construct for Golden Gate must carry no internal site for the enzyme doing the
+    assembly.</p>
+
+    <div class="callout" id="domest-callout"></div>
+
+    <h2 class="sec-title">Which Type IIS enzyme is usable</h2>
+    <p>Each coding sequence in the worked example carries at least one Type IIS site — but
+    <strong>no single enzyme is blocked by all of them</strong>, so the fix is domestication rather than
+    abandoning Golden Gate.</p>
+    <div class="scroll"><table class="rb" id="enzyme-verdict"></table></div>
+
+    <h2 class="sec-title">Two things a naive scan gets wrong</h2>
+    <p><strong>Type IIS sites are not palindromic.</strong> BsaI is <code>GGTCTC</code>, whose reverse
+    complement <code>GAGACC</code> is a different string, so a single-strand scan misses roughly half the
+    sites. Most of the sites found in this construct are on the minus strand and would have been missed.</p>
+    <p><strong>An ambiguous base makes a site uncertain, not absent.</strong> A site overlapping an IUPAC code
+    that could supply the needed base is reported as possible. An <code>N</code> is treated as
+    <em>no information</em> instead: calling every window across a placeholder run a possible site produced
+    over a thousand phantom hits that buried the real ones.</p>
+  </section>
+
+  <section class="view" id="view-funnel">
+    <h1 class="view-title">Screening funnel</h1>
+    <p class="view-sub">How much input material is needed to reach a target number of events — computed only
+    from sourced figures.</p>
+    <div id="funnel-block"></div>
+  </section>
+
+  <section class="view" id="view-evidence">
+    <h1 class="view-title">Evidence &amp; provenance</h1>
+
+    <h2 class="sec-title">Stage library</h2>
+    <p>A protocol is usable only when every stage carries a source. The rest name their gaps.</p>
+    <table class="rb" id="protocol-table"></table>
+
+    <h2 class="sec-title">Enzyme definitions</h2>
+    <p>All <span id="enz-count">—</span> recognition sequences and cut positions are generated from
+    <strong>REBASE version 611</strong>, retrieved 3 November 2026. The snapshot is vendored and the test
+    suite re-checks the library against it offline, because a single mistyped site would produce a
+    confidently clean scan — the worst failure this tool could have.</p>
+    <p class="muted">The table in this page is generated from the same Python module by
+    <code>python3 cli.py webdata</code>. It is not maintained a second time in JavaScript: that is how a
+    browser and a command line come to disagree about whether a construct carries a site, and only one of
+    them would be right.</p>
+
+    <h2 class="sec-title">Sequence records</h2>
+    <p>Parts are fetched by accession and their length checked against the record. An IUPAC code is preserved
+    and reported rather than stripped — a parser that drops one shortens a coding sequence by a base and
+    frameshifts everything downstream.</p>
+    <table class="rb" id="parts-table"></table>
+  </section>
+
+  <section class="view" id="view-limits">
+    <h1 class="view-title">Limits &amp; status</h1>
+    <p class="view-sub">Design-stage tooling. Stated rather than implied.</p>
+
+    <div class="callout danger">
+      <div class="callout-head">Nothing here has been ordered, synthesised or transformed</div>
+      <p>The barley funnel reproduces published figures. It has <strong>not</strong> been validated against a
+      bench run at CoSE, because there has not been one.</p>
+    </div>
+
+    <table class="rb">
+      <tr><th>Limitation</th><th>Detail</th></tr>
+      <tr><td>Only one chassis is fully sourced</td>
+          <td>Barley. <em>Arabidopsis</em> and <em>B. rapa</em> refuse by design until someone sources them.</td></tr>
+      <tr><td>The MoClo enzyme pair is assumed</td>
+          <td>RubyBarley's design doc specifies “Golden Gate / MoClo, level 2” and names no enzyme. The spec
+          assumes BsaI&nbsp;+&nbsp;BbsI. That list is the only thing deciding which sites block an order —
+          confirm it against the actual kit and backbone.</td></tr>
+      <tr><td>Enzyme table is a subset</td>
+          <td>39 enzymes, REBASE-verified. An enzyme absent from the list is not evidence of an absent site.</td></tr>
+      <tr><td>Gaps are a fixed 100&nbsp;bp</td>
+          <td>A placeholder length, not an estimate. Marked <code>/estimated_length="unknown"</code> so it
+          cannot be read as a measurement.</td></tr>
+      <tr><td>No codon optimisation or domestication suggestions</td>
+          <td>The scan finds sites; fixing them is still manual. Out of scope for v1.</td></tr>
+    </table>
+
+    <h2 class="sec-title">Compliance</h2>
+    <p>ConstructForge designs; it does not transform. It carries no IBC, APHIS or FDA exposure of its own.
+    Any construct it designs remains fully gated before bench work.</p>
+    <p class="muted" id="status-prov"></p>
+  </section>
+
+  </main>
+</div>
+
+<script src="data/enzymes.js"></script>
+<script src="data/constructs.js"></script>
+<script src="data/sequences.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ── Sidebar view switching ───────────────────────────────────────────── */
+  var items = [].slice.call(document.querySelectorAll(".nav-item[data-view]"));
+  var views = [].slice.call(document.querySelectorAll(".view"));
+  items.forEach(function (it) {
+    it.addEventListener("click", function () {
+      var id = it.getAttribute("data-view");
+      items.forEach(function (x) { x.classList.remove("active"); });
+      views.forEach(function (v) { v.classList.remove("active"); });
+      it.classList.add("active");
+      var v = document.getElementById("view-" + id);
+      if (v) { v.classList.add("active"); }
+      document.querySelector(".main-viewport").scrollTop = 0;
+    });
+  });
+
+  /* ── Theme toggle ─────────────────────────────────────────────────────── */
+  var root = document.documentElement;
+  var icon = document.getElementById("theme-icon");
+  try {
+    var saved = localStorage.getItem("constructforge-theme");
+    if (saved) { root.setAttribute("data-theme", saved); }
+  } catch (e) { /* private mode: fall back to the default theme */ }
+  function syncIcon() {
+    icon.textContent = root.getAttribute("data-theme") === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+  syncIcon();
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    syncIcon();
+    try { localStorage.setItem("constructforge-theme", next); } catch (e) { /* ignore */ }
+  });
+
+  /* ── Everything below is injected from the generated data ─────────────── */
+  var D = window.CF_DATA, ENZ = window.CF_ENZYMES, SEQ = window.CF_SEQUENCES;
+  function missing(msg) {
+    return '<div class="callout danger"><div class="callout-head">Generated data missing</div>' +
+           '<p>' + msg + ' Run <code>python3 cli.py webdata</code>. Nothing is shown rather than ' +
+           'stale or invented figures.</p></div>';
+  }
+  if (!D || !ENZ) {
+    document.getElementById("construct-cards").innerHTML =
+      missing("<code>data/constructs.js</code> or <code>data/enzymes.js</code> has not been generated.");
+    document.getElementById("funnel-block").innerHTML = "";
+    return;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
+    });
+  }
+  function num(n) { return Number(n).toLocaleString("en-GB"); }
+
+  document.getElementById("enz-count").textContent = ENZ.length;
+
+  /* Construct cards */
+  var ch = "";
+  D.constructs.forEach(function (rep) {
+    var c = rep.construct;
+    var badge = c.order_ready
+      ? '<span class="verdict ok">order-ready</span>'
+      : '<span class="verdict no">not order-ready</span>';
+    ch += '<div class="card"><div class="card-title">' + esc(c.name) + " " + badge + "</div>" +
+          "<p>" + esc(c.description) + "</p>" +
+          '<dl class="kv" style="grid-template-columns:150px 1fr">' +
+          "<dt>Length</dt><dd>" + num(c.length_bp) + " bp</dd>" +
+          "<dt>Elements</dt><dd>" + c.verified_elements + " verified, " + c.gaps + " gap(s)</dd>" +
+          "<dt>sha256</dt><dd><code>" + esc(c.sha256.slice(0, 32)) + "…</code></dd>" +
+          "<dt>Screened for</dt><dd>" +
+            (c.domesticate && c.domesticate.length
+               ? esc(c.domesticate.slice().sort().join(", "))
+               : "<em>nothing declared — screen not run</em>") + "</dd></dl>";
+    if (c.blockers && c.blockers.length) {
+      ch += "<p><strong>Blocking:</strong></p><ul>";
+      c.blockers.forEach(function (b) { ch += "<li>" + esc(b) + "</li>"; });
+      ch += "</ul>";
+    }
+    ch += "</div>";
+  });
+  document.getElementById("construct-cards").innerHTML = ch ||
+    missing("No construct was generated.");
+
+  /* Domestication verdict, computed in the browser from the same enzyme table */
+  var IUPAC = { A:"A", C:"C", G:"G", T:"T", U:"T", R:"AG", Y:"CT", S:"GC",
+                W:"AT", K:"GT", M:"AC", B:"CGT", D:"AGT", H:"ACT", V:"ACG", N:"ACGT" };
+  var COMP = { A:"T", C:"G", G:"C", T:"A", U:"A", N:"N", R:"Y", Y:"R", S:"S",
+               W:"W", K:"M", M:"K", B:"V", V:"B", D:"H", H:"D" };
+  function rc(s) {
+    return s.split("").reverse().map(function (c) { return COMP[c] || "N"; }).join("");
+  }
+  function hasSite(seq, site) {
+    for (var i = 0; i + site.length <= seq.length; i++) {
+      var ok = true;
+      for (var j = 0; j < site.length; j++) {
+        var have = IUPAC[seq[i + j]];
+        if (!have || have.length === 4) { ok = false; break; }   // N carries no information
+        var want = IUPAC[site[j]];
+        var inter = have.split("").filter(function (b) { return want.indexOf(b) >= 0; });
+        if (!inter.length || inter.length !== have.length) { ok = false; break; }
+      }
+      if (ok) { return true; }
+    }
+    return false;
+  }
+  function seqOf(rec) {
+    var m = /\nORIGIN\s*\n([\s\S]*?)\n\/\//.exec(rec.genbank || "");
+    return m ? m[1].replace(/[^A-Za-z]/g, "").toUpperCase() : "";
+  }
+  var cdsRecords = (SEQ || []).filter(function (r) { return r.kind === "part"; });
+  if (cdsRecords.length) {
+    var rows = "<tr><th>Enzyme</th><th>Site</th><th>Blocked by</th><th>Verdict</th></tr>";
+    ENZ.filter(function (e) { return e.type_iis; }).forEach(function (e) {
+      var blocked = cdsRecords.filter(function (r) {
+        var s = seqOf(r);
+        return hasSite(s, e.site) || hasSite(s, rc(e.site));
+      }).map(function (r) { return r.id; });
+      rows += "<tr><td><strong>" + esc(e.name) + "</strong></td><td><code>" + esc(e.site) +
+              "</code></td><td>" + (blocked.length ? esc(blocked.join(", ")) : "—") + "</td><td>" +
+              (blocked.length
+                 ? '<span class="verdict no">' + blocked.length + " to domesticate</span>"
+                 : '<span class="verdict ok">usable as-is</span>') + "</td></tr>";
+    });
+    document.getElementById("enzyme-verdict").innerHTML = rows;
+
+    var dec = (D.constructs[0] && D.constructs[0].construct.domesticate) || [];
+    document.getElementById("domest-callout").innerHTML =
+      '<div class="callout-head">What this construct declares</div><p>' +
+      (dec.length
+        ? "The spec requires <strong>" + esc(dec.slice().sort().join(" and ")) +
+          "</strong> to be absent. Any site found blocks order-readiness."
+        : "This spec declares no enzymes, so the restriction screen did not run. That is not the same " +
+          "as passing it.") + "</p>";
+  }
+
+  /* Funnel */
+  var F = D.constructs.length ? D.constructs[0].funnel : null;
+  var fb = document.getElementById("funnel-block");
+  if (!F) {
+    fb.innerHTML = missing("No funnel was attached to the construct.");
+  } else if (F.status === "refused") {
+    var r = '<div class="callout danger"><div class="callout-head">Refused — ' + esc(F.protocol) +
+            " is not fully sourced</div><ul>";
+    F.missing_stages.forEach(function (g) {
+      r += "<li><strong>" + esc(g.key) + "</strong> — " + esc(g.why) + "</li>";
+    });
+    fb.innerHTML = r + "</ul><p>No funnel is produced.</p></div>";
+  } else {
+    var h = "<p>Protocol <code>" + esc(F.protocol) + "</code>, target <strong>" +
+            F.target_events + "</strong> independent events.</p>";
+    h += '<table class="rb"><tr><th>Stage</th><th>Value</th><th>Reported range</th><th>Source</th></tr>';
+    F.stages.forEach(function (s) {
+      var rng = (s.lo !== null && s.hi !== null)
+        ? (s.lo * 100).toFixed(1) + "–" + (s.hi * 100).toFixed(1) + "%"
+        : "point value, no reported variance";
+      h += "<tr><td>" + esc(s.label) + '</td><td class="num">' + (s.value * 100).toFixed(1) +
+           "%</td><td>" + rng + "</td><td><code>" + esc(s.source) + "</code></td></tr>";
+    });
+    h += "</table>";
+    h += '<table class="rb"><tr><th>Scenario</th><th>Events per input</th><th>Inputs required</th>' +
+         "<th>9 cm dishes</th></tr>";
+    F.scenarios.forEach(function (s) {
+      h += "<tr><td>" + esc(s.name) + '</td><td class="num">' + (s.per_input * 100).toFixed(2) +
+           '%</td><td class="num">' + num(s.inputs_required) + '</td><td class="num">' +
+           (s.dishes || "—") + "</td></tr>";
+    });
+    h += "</table>";
+    h += '<div class="callout"><div class="callout-head">The number that does not move — ' +
+         F.lines_to_screen + " lines to screen</div><p>" + esc(F.invariant) + "</p></div>";
+    h += "<p class=\"muted\">Sources: " + F.sources.map(function (s) {
+           return esc(s.doi || s.accession) + " (verified " + esc(s.verified) + ")";
+         }).join(" · ") + "</p>";
+    fb.innerHTML = h;
+  }
+
+  /* Protocol table */
+  var pr = "<tr><th>Protocol</th><th>Sourced stages</th><th>Gaps</th><th>Usable</th></tr>";
+  D.protocols.forEach(function (p) {
+    pr += "<tr><td><code>" + esc(p.id) + '</code></td><td class="num">' + p.stages_sourced +
+          '</td><td class="num">' + p.gaps + "</td><td>" +
+          (p.usable ? '<span class="verdict ok">yes</span>'
+                    : '<span class="verdict no">refuses</span>') + "</td></tr>";
+  });
+  document.getElementById("protocol-table").innerHTML = pr;
+
+  /* Parts table */
+  if (SEQ) {
+    var pt = "<tr><th>Part</th><th>Accession</th><th>Organism</th><th>Ambiguous</th>" +
+             "<th>Synthesis-ready</th></tr>";
+    SEQ.filter(function (r) { return r.kind === "part"; }).forEach(function (r) {
+      var amb = (r.ambiguous || []).map(function (a) {
+        return a.position + " " + a.code;
+      }).join(", ") || "—";
+      pt += "<tr><td><strong>" + esc(r.id) + "</strong></td><td><code>" + esc(r.accession) +
+            "</code></td><td><em>" + esc(r.organism || "—") + "</em></td><td>" + esc(amb) + "</td><td>" +
+            (r.synthesis_ready ? '<span class="verdict ok">yes</span>'
+                               : '<span class="verdict no">no</span>') + "</td></tr>";
+    });
+    document.getElementById("parts-table").innerHTML = pt;
+  }
+
+  var gen = D.constructs.length ? D.constructs[0].generated_utc : "";
+  document.getElementById("foot-generated").textContent = gen ? "Data: " + gen : "";
+  document.getElementById("status-prov").textContent =
+    gen ? "Report data generated " + gen + " by `python3 cli.py webdata`." : "";
+}());
+</script>
+</body>
+</html>

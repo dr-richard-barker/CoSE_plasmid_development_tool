@@ -1,0 +1,178 @@
+LOCUS       constructC_TDNA1_RUBY 4918 bp    DNA     linear   SYN 03-NOV-2026
+DEFINITION  RubyBarley construct C, T-DNA 1: betalain cassette.
+ACCESSION   .
+VERSION     .
+KEYWORDS    scaffold; not-for-synthesis.
+SOURCE      synthetic construct
+  ORGANISM  synthetic construct
+COMMENT     NOT ORDER-READY. Blocking:
+COMMENT       6 unresolved element(s) (600 placeholder bases)
+COMMENT       CYP76AD1: ambiguous base(s) — pos 988 W
+COMMENT       DODA1: internal BbsI site at 147+, codon 49 — domesticate
+COMMENT       before assembly
+COMMENT       cDOPA5GT: internal BbsI site at 275-, codon 92 —
+COMMENT       domesticate before assembly
+COMMENT       cDOPA5GT: internal BsaI site at 1032-, codon 344 —
+COMMENT       domesticate before assembly
+COMMENT     Verified parts carry an NCBI accession in /db_xref.
+COMMENT     assembly_gap features are placeholders, not sequence.
+COMMENT     Verified elements: 3. Gaps: 6.
+COMMENT     sha256 81e953118feef0a4a006853751d22239a4dd28dd0b783bee289e085b51ae934c
+FEATURES             Location/Qualifiers
+     source          1..4918
+                     /organism="synthetic construct"
+                     /mol_type="other DNA"
+     assembly_gap    1..100
+                     /estimated_length="unknown"
+                     /note="UNRESOLVED: LB - T-DNA left border. T-DNA
+                     left/right borders. Backbone-specific; take from the
+                     chosen vector record."
+                     /note="Placeholder N-run. NOT a sequence. Do not
+                     synthesise."
+     assembly_gap    101..200
+                     /estimated_length="unknown"
+                     /note="UNRESOLVED: OsACTIN1 promoter + intron. Rice
+                     actin-1 promoter + intron. NCBI returns mRNA/CDS records,
+                     not the promoter region used in monocot vectors."
+                     /note="Placeholder N-run. NOT a sequence. Do not
+                     synthesise."
+     CDS             201..1694
+                     /label="CYP76AD1 CDS"
+                     /gene="CYP76AD1"
+                     /db_xref="NCBI:KU644144.1"
+                     /organism="Beta vulgaris subsp. cicla"
+                     /note="Tyrosine -> L-DOPA -> cyclo-DOPA. First enzyme of
+                     the RUBY cassette."
+                     /note="CONTAINS AMBIGUOUS BASE(S); resolve before
+                     synthesis: pos 988 W"
+     assembly_gap    1695..1794
+                     /estimated_length="unknown"
+                     /note="UNRESOLVED: F2A self-cleaving peptide. Short
+                     synthetic peptide linker. Must be taken from the construct
+                     it is used in, not reconstructed."
+                     /note="Placeholder N-run. NOT a sequence. Do not
+                     synthesise."
+     CDS             1795..2955
+                     /label="DODA1 CDS"
+                     /gene="DODA1"
+                     /db_xref="NCBI:HQ656027.1"
+                     /organism="Beta vulgaris cv. W357B"
+                     /note="4,5-DOPA dioxygenase extradiol. L-DOPA -> betalamic
+                     acid."
+                     /note="INTERNAL BbsI SITE at 147+; domesticate before
+                     assembly"
+     assembly_gap    2956..3055
+                     /estimated_length="unknown"
+                     /note="UNRESOLVED: F2A self-cleaving peptide. Short
+                     synthetic peptide linker. Must be taken from the construct
+                     it is used in, not reconstructed."
+                     /note="Placeholder N-run. NOT a sequence. Do not
+                     synthesise."
+     CDS             3056..4718
+                     /label="cyclo-DOPA 5-O-glucosyltransferase CDS"
+                     /gene="cDOPA5GT"
+                     /db_xref="NCBI:AB182643.1"
+                     /organism="Mirabilis jalapa"
+                     /note="cyclo-DOPA 5-O-glucosyltransferase. Glucosylation
+                     step."
+                     /note="INTERNAL BbsI SITE at 275-; domesticate before
+                     assembly"
+                     /note="INTERNAL BsaI SITE at 1032-; domesticate before
+                     assembly"
+     assembly_gap    4719..4818
+                     /estimated_length="unknown"
+                     /note="UNRESOLVED: nopaline synthase terminator. Nopaline
+                     synthase terminator. Needs a vector accession."
+                     /note="Placeholder N-run. NOT a sequence. Do not
+                     synthesise."
+     assembly_gap    4819..4918
+                     /estimated_length="unknown"
+                     /note="UNRESOLVED: RB - T-DNA right border. T-DNA
+                     left/right borders. Backbone-specific; take from the
+                     chosen vector record."
+                     /note="Placeholder N-run. NOT a sequence. Do not
+                     synthesise."
+ORIGIN
+        1 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+       61 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+      121 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+      181 nnnnnnnnnn nnnnnnnnnn atggatcatg caacattagc aatgatacta gccatttggt
+      241 tcatttcttt tcatttcata aaattacttt ttagccaaca aactaccaaa cttcttcctc
+      301 ctggtccaaa accattgcca ataattggca acatcttaga agttggtaaa aaacctcatc
+      361 gttcatttgc taatcttgct aaaattcacg gccctttaat atcgttacgt ctaggaagtg
+      421 taacaactat tgttgtatca tcagcagatg tagctaaaga aatgttctta aaaaaagacc
+      481 accctctttc taaccgtact attcctaatt ctgtcacggc cggtgaccac cataaactta
+      541 ccatgtcgtg gttgccggtt tcgccgaaat ggcggaattt tcgtaagatt acagccgtcc
+      601 atttgctttc tcctcaaaga cttgatgctt gccaaacctt tcgccatgcg aaggtgcaac
+      661 agctttatga atatgtgcaa gaatgtgcac aaaaaggcca agctgttgat attgccaaag
+      721 ctgcatttac tacctccctt aatttgttat ctaaactatt tttttcagtg gaattagccc
+      781 accataaatc acaaacttct caagagttta aggaactaat atggaacatt atggaagata
+      841 ttgggaaacc taactatgct gattattttc ctattttagg ctgtgttgat ccatcaggta
+      901 ttcgacgaag attagcatgt agttttgaca agttgattgc agtttttcag agtataatat
+      961 gtgaaaggct tgcgcctgat tcttcaactg caacaacaac gacgactgat gatgtgctag
+     1021 acgttcttct tcagctcttc aaacaaaatg agctcactat gggcgagatt aaccatttgc
+     1081 tcgtcgacat ttttgatgct ggaacagaca ctacatcaag tacttttgag tgggtcatgg
+     1141 cagagttaat taggaatcct gaaatgatgg aaaaggctca agaagaawtt aagcaagtat
+     1201 taggcaaaga taaacaaatt caggaatcag acattattaa cctaccttac tcacaagcca
+     1261 ttatcaaaga aactttgcga ctacatccac caactgtatt tcttttgcct cgtaaagccg
+     1321 acactgatgt tgaactatat ggttatattg tgcctaaaga tgcacaaata cttgttaact
+     1381 tatgggctat tggaagagat cctaatgcct ggcaaaatgc tgatattttt tcgcccgaaa
+     1441 gatttatagg gtgtgaaatt gatgtcaaag gaagagattt tggactctta ccttttagag
+     1501 ctggaagaag gatatgtcct gggatgaatt tggccattag aatgttaact ttgatgctag
+     1561 ctactttgct tcaattcttc aattggaagc ttgaaggaga cataagtcca aaagacttag
+     1621 acatggatga gaaatttggg attgcgttac aaaagacaaa gcctttaaaa cttattccaa
+     1681 tacctaggta ttgannnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+     1741 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnaaaaca
+     1801 agaagaaaac aaaacaacct tttatataac tagaaagcaa caaaaaaaaa agaatgaaaa
+     1861 tgatgaatgg tgaagatgct aatgatcaaa tgatcaaaga aagcttcttc ataacacatg
+     1921 gaaacccaat attaacagta gaagacacac atccattaag acctttcttt gaaacttgga
+     1981 gagagaaaat cttttctaag aaacctaagg caattcttat tatttctggt cattgggaaa
+     2041 ctgttaaacc tactgttaat gctgtccata tcaatgatac tatccatgat tttgatgact
+     2101 atcctgctgc tatgtaccag ttcaagtatc cagctcctgg ggaaccagaa ttggcaagaa
+     2161 aagtagagga aattctgaaa aaatcgggtt tcgaaacggc ggaaactgat caaaaacgtg
+     2221 ggcttgatca tggtgcatgg gtacctctaa tgctaatgta tcctgaggct gatataccag
+     2281 tatgtcagct ctcagttcag ccgcatttag atggaacata ccattacaac ttaggacgag
+     2341 cattggctcc cttgaaaaac gacggcgtat taatcattgg ttcaggaagt gcaactcacc
+     2401 ctttggatga aactcctcat tattttgatg gagttgcacc ttgggcagct gcctttgatt
+     2461 catggcttcg taaagctctc attaatggaa ggtttgaaga agtgaatata tatgaaagca
+     2521 aagcaccaaa ttggaaatta gcacatcctt tcccagaaca tttttatcca ttgcatgttg
+     2581 ttcttggcgc tgctggtgaa aaatggaagg cagagcttat tcatagcagt tgggatcatg
+     2641 gcaccttgtg tcatggctcc tacaagttca cttcagccta gttttacttt taaacactat
+     2701 gtctacagtc tatgttattg tatttggtaa tttggtatgt ggtgttgttt ttgttttatt
+     2761 cttttgagtt attgtacttg gtatttggtg ttgttttcat ttggtgcata attcttttag
+     2821 tctatatatt gctattcttt tgaatgagga ataaatcgcg agctcgatgt aatagtttgt
+     2881 tttattgttt caaatctatc attatatata tatatatatt attaaaaaaa aattattgtg
+     2941 ttactcgcaa aaaaannnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+     3001 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnncctca
+     3061 cctccataac aaagaaatga ccgccattaa aatgaacacc aatggtgaag gtgaaacaca
+     3121 acatatacta atgatacctt tcatggcgca agggcattta cgtcctttcc ttgagcttgc
+     3181 tatgtttcta tataaacgaa gtcatgttat cattactctt cttactaccc cgctcaatgc
+     3241 gggtttccta cgacatctcc ttcaccacca tagctattct agctcgggga tcagaattgt
+     3301 cgagttacct ttcaactcaa ccaatcatgg tcttccacct ggcattgaaa acactgataa
+     3361 acttacactc ccacttgtag tatcactttt tcattcaacc atttctcttg accctcacct
+     3421 tagagattat atttcccgcc atttctcccc tgcgcgccct cctctgtgtg tcatacatga
+     3481 tgtgttcctt ggttgggttg atcaagttgc taaagacgtg ggctcaactg gtgttgtttt
+     3541 tactacgggt ggcgcgtatg gtacaagcgc atatgtgtcc atttggaatg atctgcctca
+     3601 ccagaattac tctgatgatc aagagtttcc gcttcctggt ttcccggaga atcataaatt
+     3661 ccgacgttct caacttcatc ggtttctgag gtatgccgat ggatcagatg attggtcgaa
+     3721 atatttccaa ccgcaattga ggcaatcaat gaagagtttt ggatggctat gtaattcagt
+     3781 tgaggaaatc gaaacacttg ggtttagtat cctcaggaac tacactaaac tacccatttg
+     3841 gggtattgga ccgttgatag cttcacctgt acaacattca tcatctgata ataacagtac
+     3901 tggtgccgag tttgttcaat ggttgagctt gaaagaacca gattctgtat tatacatctc
+     3961 atttggatca cagaacacaa tttcaccaac ccagatgatg gaactagcag ccggtttgga
+     4021 gtcaagtgag aagccgtttt tgtgggtgat tcgagcacca tttgggttcg atatcaatga
+     4081 ggaaatgaga ccagaatggc taccagaggg attcgaggag cgaatgaagg tgaaaaaaca
+     4141 aggaaagttg gtgtataagt tgggaccaca gttggagata cttaaccatg agtcaatcgg
+     4201 agggttctta actcattgtg ggtggaattc gatccttgag tcacttcgag aaggtgtgcc
+     4261 tatgttaggg tggccattgg cagccgaaca agcttataat ttgaagtatt tggaggacga
+     4321 aatgggggtt gcagtcgagt tagcgagggg attggaagga gagataagta aagagaaagt
+     4381 gaagagaatt gtggagatga ttttagagag aaatgaagga agtaaaggat gggaaatgaa
+     4441 aaatagagca gtagaaatgg ggaagaaact taaagacgct gtcaatgagg agaaggaact
+     4501 gaagggttct tctgttaagg caatagatga tttcttagat gcggtcatgc aagctaagtt
+     4561 ggaaccttct cttcaataat aagatcgata gtttatctcg tctcagagac tcaaacaatt
+     4621 gactactagg atgatcagaa agagagttat gttcagtgtt ctgttattat gcaagacttc
+     4681 aataataaca gaaaaattcg tgattagatt cataacttnn nnnnnnnnnn nnnnnnnnnn
+     4741 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+     4801 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+     4861 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnn
+//

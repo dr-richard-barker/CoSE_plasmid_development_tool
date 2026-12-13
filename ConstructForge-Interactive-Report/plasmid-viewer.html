@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConstructForge — Plasmid &amp; Sequence Viewer</title>
+<meta name="description" content="Feature map, ORF finder, restriction site finder and in-silico PCR for ConstructForge sequences. Runs entirely in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cose-theme.css">
+<link rel="stylesheet" href="css/constructforge-report.css">
+<style>
+  .viewer-grid { display:grid; grid-template-columns: 260px 1fr; gap:18px; align-items:start; }
+  .seq-list { list-style:none; margin:0; padding:0; }
+  .seq-list li { margin-bottom:4px; }
+  .seq-btn { width:100%; text-align:left; background:var(--bg-card); border:1px solid var(--border-light);
+             border-radius:7px; padding:8px 10px; cursor:pointer; font-family:var(--font-sans);
+             font-size:12.5px; color:var(--text-main); line-height:1.35; }
+  .seq-btn:hover { background:var(--bg-card-hover); }
+  .seq-btn.active { border-color:var(--cose-accent); background:var(--bg-card-hover); font-weight:600; }
+  .seq-btn .meta { display:block; color:var(--text-muted); font-size:11px; margin-top:2px; font-weight:400; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--border-light); margin-bottom:16px; flex-wrap:wrap; }
+  .tab { padding:8px 14px; border:none; background:none; cursor:pointer; font-size:13.5px;
+         font-weight:600; color:var(--text-muted); border-bottom:2px solid transparent; font-family:var(--font-sans); }
+  .tab:hover { color:var(--cose-primary); }
+  .tab.active { color:var(--cose-primary); border-bottom-color:var(--cose-accent); }
+  .pane { display:none; } .pane.active { display:block; }
+  .seqview { font-family:var(--font-mono); font-size:12px; line-height:1.9; white-space:pre-wrap;
+             word-break:break-all; background:var(--bg-card); border:1px solid var(--border-light);
+             border-radius:8px; padding:14px; max-height:460px; overflow:auto; }
+  .seqview .num { color:var(--text-light); user-select:none; }
+  .amb { background:rgba(239,68,68,0.28); font-weight:700; border-radius:2px; }
+  .hit { background:rgba(63,182,168,0.3); border-radius:2px; }
+  .ctrl { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:13px; }
+  .ctrl input[type=text], .ctrl input[type=number], .ctrl select {
+      font-family:var(--font-mono); font-size:12.5px; padding:6px 8px;
+      border:1px solid var(--border-medium); border-radius:6px;
+      background:var(--bg-surface); color:var(--text-main); }
+  .ctrl input[type=text] { min-width:230px; }
+  .btn { background:var(--cose-primary); color:#fff; border:none; border-radius:6px;
+         padding:7px 14px; cursor:pointer; font-size:13px; font-weight:600; font-family:var(--font-sans); }
+  .btn:hover { background:var(--cose-primary-dark); }
+  .btn.sec { background:var(--bg-card-hover); color:var(--text-main); border:1px solid var(--border-medium); }
+  .map-wrap { background:var(--bg-card); border:1px solid var(--border-light); border-radius:8px;
+              padding:16px; margin-bottom:16px; overflow-x:auto; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text-muted); margin-top:10px; }
+  .legend span::before { content:""; display:inline-block; width:11px; height:11px;
+                         border-radius:3px; margin-right:5px; vertical-align:-1px; background:var(--k); }
+  .scroll { max-height:420px; overflow:auto; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-brand">
+    <div class="brand-title">CoSE <span>ConstructForge</span></div>
+    <span class="brand-badge">Plasmid &amp; Sequence Viewer</span>
+    <span class="brand-badge warn" id="ready-badge">Scaffold — not order-ready</span>
+  </div>
+  <div class="header-controls">
+    <a class="export-btn" href="index.html" style="text-decoration:none">← Back to report</a>
+    <button class="theme-toggle-btn" id="theme-toggle"><span id="theme-icon">🌙 Dark</span></button>
+  </div>
+</header>
+
+<div class="app-container">
+  <main class="main-viewport">
+    <h1 class="view-title">Plasmid &amp; sequence viewer</h1>
+    <p class="view-sub">Feature map, ORF finder, restriction sites and in-silico PCR. Everything runs in the browser; nothing is uploaded.</p>
+
+    <div class="callout danger" id="synthesis-warning">
+      <div class="callout-head">Read before ordering synthesis</div>
+      <p>The bundled constructs are <strong>scaffolds, not order-ready sequences</strong>. Elements with a
+      verified archive accession are present as real sequence; everything else is an
+      <code>assembly_gap</code> run of <code>N</code> that names what is missing. No filler bases are used
+      anywhere — a gap is visibly a gap, and its 100&nbsp;bp length is a placeholder, not an estimate of the
+      real element.</p>
+      <p><strong>A verified part can still fail to be synthesis-ready.</strong> An IUPAC ambiguity code in a
+      deposited record is a real uncertainty, not a typo: it cannot be synthesised until it is resolved. The
+      Sequence tab highlights every such base.</p>
+    </div>
+
+    <div class="viewer-grid">
+      <aside>
+        <div class="card" style="padding:14px">
+          <div class="card-title" style="font-size:13px">Sequences</div>
+          <ul class="seq-list" id="seq-list"></ul>
+          <hr style="border:none;border-top:1px solid var(--border-light);margin:14px 0">
+          <div class="card-title" style="font-size:13px">Load your own</div>
+          <p class="muted" style="font-size:11.5px;margin-bottom:8px">GenBank, FASTA or raw sequence.</p>
+          <input type="file" id="file-input" accept=".gb,.gbk,.genbank,.fa,.fasta,.txt,.seq"
+                 style="font-size:11.5px;width:100%;margin-bottom:8px">
+          <textarea id="paste-input" placeholder="…or paste here" rows="4"
+                    style="width:100%;font-family:var(--font-mono);font-size:11px;padding:7px;
+                           border:1px solid var(--border-medium);border-radius:6px;
+                           background:var(--bg-surface);color:var(--text-main)"></textarea>
+          <button class="btn sec" id="paste-btn" style="width:100%;margin-top:7px">Load pasted</button>
+        </div>
+        <div class="card" style="padding:14px">
+          <div class="card-title" style="font-size:13px">Summary</div>
+          <dl class="kv" id="summary" style="grid-template-columns:96px 1fr;font-size:12px"></dl>
+        </div>
+      </aside>
+
+      <section>
+        <div class="tabs">
+          <button class="tab active" data-pane="map">Map</button>
+          <button class="tab" data-pane="sequence">Sequence</button>
+          <button class="tab" data-pane="orfs">ORFs</button>
+          <button class="tab" data-pane="restriction">Restriction</button>
+          <button class="tab" data-pane="pcr">In-silico PCR</button>
+        </div>
+
+        <div class="pane active" id="pane-map">
+          <div class="ctrl">
+            <label><input type="checkbox" id="circular-toggle"> Treat as circular</label>
+            <span class="muted">T-DNA constructs are linear; a plasmid backbone is circular.</span>
+          </div>
+          <div class="map-wrap"><div id="map"></div><div class="legend" id="map-legend"></div></div>
+          <table class="rb" id="feature-table"></table>
+        </div>
+
+        <div class="pane" id="pane-sequence">
+          <div class="ctrl">
+            <label>Highlight <input type="text" id="find-input" placeholder="e.g. GAATTC" style="min-width:150px"></label>
+            <label><input type="checkbox" id="show-aa"> Show translation (frame 1)</label>
+            <button class="btn sec" id="copy-btn">Copy sequence</button>
+            <button class="btn sec" id="download-btn">Download GenBank</button>
+          </div>
+          <div id="amb-note"></div>
+          <div class="seqview" id="seqview"></div>
+        </div>
+
+        <div class="pane" id="pane-orfs">
+          <div class="ctrl">
+            <label>Minimum length <input type="number" id="orf-min" value="100" min="10" max="2000" style="width:80px"> aa</label>
+            <button class="btn" id="orf-run">Find ORFs</button>
+            <span class="muted">All six frames. Positions are 1-based on the displayed strand.</span>
+          </div>
+          <div class="scroll"><table class="rb" id="orf-table"></table></div>
+        </div>
+
+        <div class="pane" id="pane-restriction">
+          <div class="ctrl">
+            <select id="enz-filter">
+              <option value="all">All enzymes</option>
+              <option value="cutters">Cutters only</option>
+              <option value="unique">Unique cutters (1 site)</option>
+              <option value="none">Non-cutters (0 sites)</option>
+              <option value="iis">Type IIS (Golden Gate)</option>
+            </select>
+            <span class="muted">Ambiguous template bases are not treated as wildcards — a <code>W</code> will not match <code>A</code>.</span>
+          </div>
+          <div id="gg-warning"></div>
+          <div class="scroll"><table class="rb" id="enz-table"></table></div>
+          <p class="muted" style="margin-top:12px">The enzyme table is generated from
+          <code>constructforge/enzymes.py</code> by <code>python3 cli.py webdata</code>, and those entries are
+          verified against REBASE&nbsp;611 — but it is a 39-enzyme subset, not a complete mirror. An enzyme absent
+          from this list is not evidence of an absent site. Confirm anything that matters against your supplier's
+          current catalogue before committing an order.</p>
+          <p class="muted">This page lists <strong>certain sites only</strong>. The command line additionally
+          flags a site that an ambiguous template base <em>could</em> create, marked as possible. For the bundled
+          sequences the two agree, because no such site exists in them — the <code>W</code> in CYP76AD1 creates no
+          site for any enzyme in the table, which the test suite pins.</p>
+        </div>
+
+        <div class="pane" id="pane-pcr">
+          <div class="ctrl">
+            <label>Forward <input type="text" id="pcr-f" placeholder="5'→3'"></label>
+            <label>Reverse <input type="text" id="pcr-r" placeholder="5'→3'"></label>
+            <button class="btn" id="pcr-run">Simulate</button>
+          </div>
+          <div id="pcr-out"></div>
+          <p class="muted" style="margin-top:12px">Exact matching only — no mismatch tolerance, so a primer with a
+          deliberate tail or a degenerate base will not bind here. T<sub>m</sub> is a Wallace/GC estimate for a first
+          look, not nearest-neighbour; check against your polymerase supplier's calculator before ordering primers.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="data/enzymes.js"></script>
+<script src="data/sequences.js"></script>
+<script src="js/seqtools.js"></script>
+<script src="js/viewer.js"></script>
+</body>
+</html>

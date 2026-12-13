@@ -1,0 +1,90 @@
+/* ==============================================================================
+   CoSE Design System — Core Theme Variables & Design Tokens
+   Official CoSE Palette: #3B6EA5 (Blue), #3FB6A8 (Teal), #2F5985 (Navy), #54C9BA (Mint)
+   ============================================================================== */
+
+:root, [data-theme="light"] {
+  --cose-primary: #3B6EA5;
+  --cose-primary-light: #5A8BC0;
+  --cose-primary-dark: #2F5985;
+  --cose-accent: #3FB6A8;
+  --cose-accent-light: #54C9BA;
+  --cose-accent-dark: #2A8C80;
+  
+  --cose-gold: #D4AF37;
+  --cose-success: #10B981;
+  --cose-warning: #F59E0B;
+  --cose-danger: #EF4444;
+  --cose-info: #3B82F6;
+
+  --bg-app: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F1F5F9;
+  --bg-sidebar: #FFFFFF;
+  --bg-header: #3B6EA5;
+  --header-text: #FFFFFF;
+  
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+  
+  --border-light: #E2E8F0;
+  --border-medium: #CBD5E1;
+  --border-focus: #3B6EA5;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+}
+
+[data-theme="dark"] {
+  --cose-primary: #6EA3D8;
+  --cose-primary-light: #8FBBE4;
+  --cose-primary-dark: #4F7FB0;
+  --cose-accent: #54C9BA;
+  --cose-accent-light: #7BE0D3;
+  --cose-accent-dark: #3AA395;
+
+  --bg-app: #0B1120;
+  --bg-surface: #131C31;
+  --bg-card: #17233E;
+  --bg-card-hover: #1E2D4F;
+  --bg-sidebar: #0F172A;
+  --bg-header: #0F172A;
+  --header-text: #F8FAFC;
+
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-light: #64748B;
+
+  --border-light: #1E293B;
+  --border-medium: #334155;
+  --border-focus: #54C9BA;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}

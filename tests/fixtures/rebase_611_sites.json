@@ -1,0 +1,320 @@
+{
+ "AarI": {
+  "top": "CACCTGCNNNN^",
+  "site": "CACCTGC",
+  "cut_top": 11,
+  "all_forms": [
+   "CACCTGCNNNN^",
+   "^NNNNNNNNGCAGGTG"
+  ]
+ },
+ "AgeI": {
+  "top": "A^CCGGT",
+  "site": "ACCGGT",
+  "cut_top": 1,
+  "all_forms": [
+   "A^CCGGT"
+  ]
+ },
+ "ApaI": {
+  "top": "GGGCC^C",
+  "site": "GGGCCC",
+  "cut_top": 5,
+  "all_forms": [
+   "GGGCC^C"
+  ]
+ },
+ "AscI": {
+  "top": "GG^CGCGCC",
+  "site": "GGCGCGCC",
+  "cut_top": 2,
+  "all_forms": [
+   "GG^CGCGCC"
+  ]
+ },
+ "AvrII": {
+  "top": "C^CTAGG",
+  "site": "CCTAGG",
+  "cut_top": 1,
+  "all_forms": [
+   "C^CTAGG"
+  ]
+ },
+ "BamHI": {
+  "top": "G^GATCC",
+  "site": "GGATCC",
+  "cut_top": 1,
+  "all_forms": [
+   "G^GATCC"
+  ]
+ },
+ "BbsI": {
+  "top": "GAAGACNN^",
+  "site": "GAAGAC",
+  "cut_top": 8,
+  "all_forms": [
+   "GAAGACNN^",
+   "^NNNNNNGTCTTC"
+  ]
+ },
+ "BglII": {
+  "top": "A^GATCT",
+  "site": "AGATCT",
+  "cut_top": 1,
+  "all_forms": [
+   "A^GATCT"
+  ]
+ },
+ "BsaI": {
+  "top": "GGTCTCN^",
+  "site": "GGTCTC",
+  "cut_top": 7,
+  "all_forms": [
+   "GGTCTCN^",
+   "^NNNNNGAGACC"
+  ]
+ },
+ "BsmBI": {
+  "top": "CGTCTCN^",
+  "site": "CGTCTC",
+  "cut_top": 7,
+  "all_forms": [
+   "CGTCTCN^",
+   "^NNNNNGAGACG"
+  ]
+ },
+ "BtgZI": {
+  "top": "GCGATGNNNNNNNNNN^",
+  "site": "GCGATG",
+  "cut_top": 16,
+  "all_forms": [
+   "GCGATGNNNNNNNNNN^",
+   "^NNNNNNNNNNNNNNCATCGC"
+  ]
+ },
+ "ClaI": {
+  "top": "AT^CGAT",
+  "site": "ATCGAT",
+  "cut_top": 2,
+  "all_forms": [
+   "AT^CGAT"
+  ]
+ },
+ "DraI": {
+  "top": "TTT^AAA",
+  "site": "TTTAAA",
+  "cut_top": 3,
+  "all_forms": [
+   "TTT^AAA"
+  ]
+ },
+ "EcoRI": {
+  "top": "G^AATTC",
+  "site": "GAATTC",
+  "cut_top": 1,
+  "all_forms": [
+   "G^AATTC"
+  ]
+ },
+ "EcoRV": {
+  "top": "GAT^ATC",
+  "site": "GATATC",
+  "cut_top": 3,
+  "all_forms": [
+   "GAT^ATC"
+  ]
+ },
+ "FseI": {
+  "top": "GGCCGG^CC",
+  "site": "GGCCGGCC",
+  "cut_top": 6,
+  "all_forms": [
+   "GGCCGG^CC"
+  ]
+ },
+ "HindIII": {
+  "top": "A^AGCTT",
+  "site": "AAGCTT",
+  "cut_top": 1,
+  "all_forms": [
+   "A^AGCTT"
+  ]
+ },
+ "HpaI": {
+  "top": "GTT^AAC",
+  "site": "GTTAAC",
+  "cut_top": 3,
+  "all_forms": [
+   "GTT^AAC"
+  ]
+ },
+ "KpnI": {
+  "top": "GGTAC^C",
+  "site": "GGTACC",
+  "cut_top": 5,
+  "all_forms": [
+   "GGTAC^C"
+  ]
+ },
+ "MluI": {
+  "top": "A^CGCGT",
+  "site": "ACGCGT",
+  "cut_top": 1,
+  "all_forms": [
+   "A^CGCGT"
+  ]
+ },
+ "NcoI": {
+  "top": "C^CATGG",
+  "site": "CCATGG",
+  "cut_top": 1,
+  "all_forms": [
+   "C^CATGG"
+  ]
+ },
+ "NdeI": {
+  "top": "CA^TATG",
+  "site": "CATATG",
+  "cut_top": 2,
+  "all_forms": [
+   "CA^TATG"
+  ]
+ },
+ "NheI": {
+  "top": "G^CTAGC",
+  "site": "GCTAGC",
+  "cut_top": 1,
+  "all_forms": [
+   "G^CTAGC"
+  ]
+ },
+ "NotI": {
+  "top": "GC^GGCCGC",
+  "site": "GCGGCCGC",
+  "cut_top": 2,
+  "all_forms": [
+   "GC^GGCCGC"
+  ]
+ },
+ "PacI": {
+  "top": "TTAAT^TAA",
+  "site": "TTAATTAA",
+  "cut_top": 5,
+  "all_forms": [
+   "TTAAT^TAA"
+  ]
+ },
+ "PstI": {
+  "top": "CTGCA^G",
+  "site": "CTGCAG",
+  "cut_top": 5,
+  "all_forms": [
+   "CTGCA^G"
+  ]
+ },
+ "PvuII": {
+  "top": "CAG^CTG",
+  "site": "CAGCTG",
+  "cut_top": 3,
+  "all_forms": [
+   "CAG^CTG"
+  ]
+ },
+ "SacI": {
+  "top": "GAGCT^C",
+  "site": "GAGCTC",
+  "cut_top": 5,
+  "all_forms": [
+   "GAGCT^C"
+  ]
+ },
+ "SalI": {
+  "top": "G^TCGAC",
+  "site": "GTCGAC",
+  "cut_top": 1,
+  "all_forms": [
+   "G^TCGAC"
+  ]
+ },
+ "SapI": {
+  "top": "GCTCTTCN^",
+  "site": "GCTCTTC",
+  "cut_top": 8,
+  "all_forms": [
+   "GCTCTTCN^",
+   "^NNNNGAAGAGC"
+  ]
+ },
+ "SbfI": {
+  "top": "CCTGCA^GG",
+  "site": "CCTGCAGG",
+  "cut_top": 6,
+  "all_forms": [
+   "CCTGCA^GG"
+  ]
+ },
+ "ScaI": {
+  "top": "AGT^ACT",
+  "site": "AGTACT",
+  "cut_top": 3,
+  "all_forms": [
+   "AGT^ACT"
+  ]
+ },
+ "SmaI": {
+  "top": "CCC^GGG",
+  "site": "CCCGGG",
+  "cut_top": 3,
+  "all_forms": [
+   "CCC^GGG"
+  ]
+ },
+ "SpeI": {
+  "top": "A^CTAGT",
+  "site": "ACTAGT",
+  "cut_top": 1,
+  "all_forms": [
+   "A^CTAGT"
+  ]
+ },
+ "SphI": {
+  "top": "GCATG^C",
+  "site": "GCATGC",
+  "cut_top": 5,
+  "all_forms": [
+   "GCATG^C"
+  ]
+ },
+ "StuI": {
+  "top": "AGG^CCT",
+  "site": "AGGCCT",
+  "cut_top": 3,
+  "all_forms": [
+   "AGG^CCT"
+  ]
+ },
+ "XbaI": {
+  "top": "T^CTAGA",
+  "site": "TCTAGA",
+  "cut_top": 1,
+  "all_forms": [
+   "T^CTAGA"
+  ]
+ },
+ "XhoI": {
+  "top": "C^TCGAG",
+  "site": "CTCGAG",
+  "cut_top": 1,
+  "all_forms": [
+   "C^TCGAG"
+  ]
+ },
+ "XmaI": {
+  "top": "C^CCGGG",
+  "site": "CCCGGG",
+  "cut_top": 1,
+  "all_forms": [
+   "C^CCGGG"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.abai/
+
+# NOTE: generated-but-tracked, same rule as CoSE_RubyBarley's model/out
+# (ABAI L007): out/ holds the worked example that README and the tests cite,
+# so it must not drift silently from the code that produced it. Regenerate
+# with `python3 cli.py build specs/rubybarley_tdna1.json --outdir out
+# --cache tests/fixtures` rather than editing by hand.

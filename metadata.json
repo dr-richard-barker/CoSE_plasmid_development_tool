@@ -1,0 +1,5 @@
+{
+  "name": "ConstructForge",
+  "description": "Design tooling for plant transformation constructs: sourced parts, gap-honest assembly, restriction screening, and an interactive report and plasmid viewer.",
+  "requestFramePermissions": []
+}

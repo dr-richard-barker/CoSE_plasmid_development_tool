@@ -1,0 +1,163 @@
+{
+  "generated_utc": "2026-11-04T01:28:39Z",
+  "tool": "constructforge",
+  "construct": {
+    "name": "constructC_TDNA1_RUBY",
+    "description": "RubyBarley construct C, T-DNA 1: betalain cassette",
+    "length_bp": 4918,
+    "sha256": "81e953118feef0a4a006853751d22239a4dd28dd0b783bee289e085b51ae934c",
+    "verified_elements": 3,
+    "gaps": 6,
+    "order_ready": false,
+    "blockers": [
+      "6 unresolved element(s) (600 placeholder bases)",
+      "CYP76AD1: ambiguous base(s) \u2014 pos 988 W",
+      "DODA1: internal BbsI site at 147+, codon 49 \u2014 domesticate before assembly",
+      "cDOPA5GT: internal BbsI site at 275-, codon 92 \u2014 domesticate before assembly",
+      "cDOPA5GT: internal BsaI site at 1032-, codon 344 \u2014 domesticate before assembly"
+    ],
+    "domesticate": [
+      "BsaI",
+      "BbsI"
+    ],
+    "forbidden_sites": [
+      {
+        "part": "DODA1",
+        "enzyme": "BbsI",
+        "position": 147,
+        "strand": "+",
+        "codon": 49,
+        "certain": true
+      },
+      {
+        "part": "cDOPA5GT",
+        "enzyme": "BbsI",
+        "position": 275,
+        "strand": "-",
+        "codon": 92,
+        "certain": true
+      },
+      {
+        "part": "cDOPA5GT",
+        "enzyme": "BsaI",
+        "position": 1032,
+        "strand": "-",
+        "codon": 344,
+        "certain": true
+      }
+    ]
+  },
+  "parts": {
+    "CYP76AD1": {
+      "accession": "KU644144.1",
+      "role": "CDS",
+      "organism": "Beta vulgaris subsp. cicla",
+      "note": "Tyrosine -> L-DOPA -> cyclo-DOPA. First enzyme of the RUBY cassette.",
+      "length_bp": 1494,
+      "sha256": "ed73082180984f333b853b00d4f1b4b1e5f28f5ffb0ea9a3b80ac3233fe60c0b",
+      "gc_percent": 37.88,
+      "ambiguous_bases": [
+        {
+          "position": 988,
+          "code": "W",
+          "meaning": "A or T",
+          "codon": 330,
+          "position_in_codon": 1
+        }
+      ],
+      "synthesis_ready": false
+    },
+    "DODA1": {
+      "accession": "HQ656027.1",
+      "role": "CDS",
+      "organism": "Beta vulgaris cv. W357B",
+      "note": "4,5-DOPA dioxygenase extradiol. L-DOPA -> betalamic acid.",
+      "length_bp": 1161,
+      "sha256": "c9dfbd21b62042f7825338a9db80f03fd7f26003337fc66ef7e3de377a6dcb7b",
+      "gc_percent": 35.66,
+      "ambiguous_bases": [],
+      "synthesis_ready": true
+    },
+    "cDOPA5GT": {
+      "accession": "AB182643.1",
+      "role": "CDS",
+      "organism": "Mirabilis jalapa",
+      "note": "cyclo-DOPA 5-O-glucosyltransferase. Glucosylation step.",
+      "length_bp": 1663,
+      "sha256": "7d4364ee807d18f87f75c3512de523908babf4da119ed5c270376cdfc195d04c",
+      "gc_percent": 41.97,
+      "ambiguous_bases": [],
+      "synthesis_ready": true
+    }
+  },
+  "funnel": {
+    "status": "computed",
+    "protocol": "hordeum_vulgare/agrobacterium_immature_embryo",
+    "target_events": 15,
+    "lines_to_screen": 90,
+    "invariant": "90 recovered lines must be screened whatever the transformation efficiency turns out to be: it sets how much input material is needed to reach those lines, not how many lines there are. Screening throughput, not efficiency, is the quantity to design the bench workflow around.",
+    "stages": [
+      {
+        "key": "transformation",
+        "label": "Independent hyg-resistant T0 lines per immature embryo",
+        "value": 0.247,
+        "lo": 0.215,
+        "hi": 0.273,
+        "source": "10.1186/1746-4811-4-22",
+        "quote": "432 independent hygromycin-resistant plants from 1,750 immature embryos, cv. Golden Promise, strain AGL1, hpt marker."
+      },
+      {
+        "key": "co_insertion",
+        "label": "Fraction of transformants carrying both T-DNAs",
+        "value": 0.667,
+        "lo": null,
+        "hi": null,
+        "source": "10.1023/a:1011333321893",
+        "quote": "Co-insertion observed in two thirds of transformants; approximately one quarter segregated in the next generation to yield selectable-marker-free transgenic plants."
+      },
+      {
+        "key": "segregable",
+        "label": "Fraction of co-insertion events segregating marker-free",
+        "value": 0.25,
+        "lo": null,
+        "hi": null,
+        "source": "10.1023/a:1011333321893",
+        "quote": "Co-insertion observed in two thirds of transformants; approximately one quarter segregated in the next generation to yield selectable-marker-free transgenic plants."
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "low",
+        "per_input": 0.03585125,
+        "inputs_required": 419,
+        "dishes": 17
+      },
+      {
+        "name": "central",
+        "per_input": 0.04118725,
+        "inputs_required": 365,
+        "dishes": 15
+      },
+      {
+        "name": "high",
+        "per_input": 0.04552275000000001,
+        "inputs_required": 330,
+        "dishes": 14
+      }
+    ],
+    "sources": [
+      {
+        "citation": "Bartlett JG, Alves SC, Smedley M, Snape JW, Harwood WA (2008). High-throughput Agrobacterium-mediated barley transformation. Plant Methods 4:22.",
+        "doi": "10.1186/1746-4811-4-22",
+        "accession": "PMC2562381",
+        "verified": "2026-10-13"
+      },
+      {
+        "citation": "Matthews PR, Wang M-B, Waterhouse PM, Thornton S, Fieg SJ, Gubler F, Jacobsen JV (2001). Marker gene elimination from transgenic barley, using co-transformation with adjacent 'twin T-DNAs'. Molecular Breeding 7:195-202.",
+        "doi": "10.1023/a:1011333321893",
+        "accession": null,
+        "verified": "2026-10-13"
+      }
+    ]
+  }
+}
