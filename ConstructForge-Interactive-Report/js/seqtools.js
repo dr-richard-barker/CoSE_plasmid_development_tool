@@ -193,7 +193,60 @@
     return 64.9 + 41 * (gc - 16.4) / s.length;
   }
 
-  /** Minimal GenBank parser: sequence plus simple-span features. */
+  /** Simulate a single- or multi-enzyme restriction digest and return sorted fragment sizes (bp). */
+  function digestFragments(seq, enzymeNames, circular) {
+    if (!seq || !seq.length || !enzymeNames || !enzymeNames.length) return [];
+    const wanted = new Set(enzymeNames);
+    const all = findSites(seq, circular).filter(e => wanted.has(e.name));
+    const cuts = [];
+    all.forEach(e => {
+      e.sites.forEach(s => {
+        const pos = Math.max(0, Math.min(seq.length, s.cutAfter));
+        cuts.push({ pos, enzyme: e.name });
+      });
+    });
+    if (!cuts.length) {
+      return [{ length: seq.length, start: 1, end: seq.length, left: "—", right: "—", uncut: true }];
+    }
+    cuts.sort((a, b) => a.pos - b.pos);
+    // Deduplicate identical cut coordinates
+    const uniq = [];
+    cuts.forEach(c => {
+      if (!uniq.length || uniq[uniq.length - 1].pos !== c.pos) uniq.push(c);
+    });
+    const frags = [];
+    if (circular) {
+      for (let i = 0; i < uniq.length; i++) {
+        const a = uniq[i];
+        const b = uniq[(i + 1) % uniq.length];
+        const len = i + 1 < uniq.length ? b.pos - a.pos : (seq.length - a.pos) + b.pos;
+        if (len > 0) {
+          frags.push({
+            length: len,
+            start: a.pos + 1,
+            end: b.pos || seq.length,
+            left: a.enzyme,
+            right: b.enzyme
+          });
+        }
+      }
+    } else {
+      let prevPos = 0, prevEnz = "5' end";
+      uniq.forEach(c => {
+        if (c.pos > prevPos) {
+          frags.push({ length: c.pos - prevPos, start: prevPos + 1, end: c.pos, left: prevEnz, right: c.enzyme });
+        }
+        prevPos = c.pos;
+        prevEnz = c.enzyme;
+      });
+      if (prevPos < seq.length) {
+        frags.push({ length: seq.length - prevPos, start: prevPos + 1, end: seq.length, left: prevEnz, right: "3' end" });
+      }
+    }
+    return frags.sort((a, b) => b.length - a.length);
+  }
+
+  /** Minimal GenBank parser: sequence, topology, plus simple-span features. */
   function parseGenBank(text) {
     const seqMatch = text.match(/\nORIGIN[^\n]*\n([\s\S]*?)\n\/\//);
     if (!seqMatch) return null;
@@ -205,22 +258,25 @@
       const re = /^ {5}(\S+)\s+(complement\()?(\d+)\.\.(\d+)\)?/gm;
       let m;
       while ((m = re.exec(body)) !== null) {
-        const after = body.slice(m.index, body.indexOf("\n     ", m.index + 1));
+        const nextIdx = body.indexOf("\n     ", m.index + 1);
+        const after = nextIdx === -1 ? body.slice(m.index) : body.slice(m.index, nextIdx);
         const label = (after.match(/\/(?:label|gene|product|note)="([^"]+)"/) || [])[1];
         features.push({ type: m[1], start: +m[3], end: +m[4],
                         strand: m[2] ? "-" : "+", label: label || m[1] });
       }
     }
-    const name = (text.match(/^LOCUS\s+(\S+)/) || [])[1] || "unnamed";
+    const locusLine = (text.match(/^LOCUS\s+[^\n]+/m) || [""])[0];
+    const name = (locusLine.match(/^LOCUS\s+(\S+)/) || [])[1] || "unnamed";
+    const circular = /\bcircular\b/i.test(locusLine);
     const def = (text.match(/\nDEFINITION\s+([^\n]+)/) || [])[1] || "";
-    return { name, definition: def, seq, features };
+    return { name, definition: def, seq, features, circular };
   }
 
   function parseFasta(text) {
     const lines = text.split(/\r?\n/);
     const header = lines.find(l => l.startsWith(">")) || ">unnamed";
     return { name: header.slice(1).split(/[|\s]/)[0] || "unnamed",
-             definition: header.slice(1), features: [],
+             definition: header.slice(1), features: [], circular: false,
              seq: clean(lines.filter(l => !l.startsWith(">")).join("")) };
   }
 
@@ -228,10 +284,10 @@
     if (/^LOCUS\s/m.test(text)) return parseGenBank(text);
     if (/^>/m.test(text)) return parseFasta(text);
     const seq = clean(text);
-    return seq ? { name: "pasted", definition: "raw sequence", seq, features: [] } : null;
+    return seq ? { name: "pasted", definition: "raw sequence", seq, features: [], circular: false } : null;
   }
 
   global.SeqTools = { clean, revcomp, gcPercent, ambiguous, translate, findORFs,
-                      findSites, pcr, tm, parseAny, parseGenBank, parseFasta,
+                      findSites, digestFragments, pcr, tm, parseAny, parseGenBank, parseFasta,
                       ENZYMES, IUPAC };
 }(window));

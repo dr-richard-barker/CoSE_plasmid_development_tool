@@ -33,6 +33,7 @@
     <span class="brand-badge warn">Design stage — nothing synthesised</span>
   </div>
   <div class="header-controls">
+    <button type="button" class="export-btn" data-open-export>Export PDF / Print</button>
     <a class="export-btn" href="plasmid-viewer.html" style="text-decoration:none">Sequence viewer →</a>
     <button class="theme-toggle-btn" id="theme-toggle"><span id="theme-icon">🌙 Dark</span></button>
   </div>
@@ -49,12 +50,15 @@
     <a class="nav-item" data-view="enzymes"><span>Restriction screen</span></a>
     <a class="nav-item" data-view="funnel"><span>Screening funnel</span></a>
 
-    <div class="nav-group-title">Sequences</div>
+    <div class="nav-group-title">Sequences &amp; Sources</div>
     <a class="nav-item" href="plasmid-viewer.html"><span>Plasmid viewer</span></a>
+    <a class="nav-item" href="https://www.addgene.org/search/catalog/plasmid-kits/?q=golden+gate" target="_blank" rel="noopener noreferrer"><span>Addgene Golden Gate ↗</span></a>
+    <a class="nav-item" href="https://www.ncbi.nlm.nih.gov/nuccore" target="_blank" rel="noopener noreferrer"><span>NCBI GenBank ↗</span></a>
 
     <div class="nav-group-title">Governance</div>
     <a class="nav-item" data-view="evidence"><span>Evidence &amp; provenance</span></a>
     <a class="nav-item" data-view="limits"><span>Limits &amp; status</span></a>
+    <a class="nav-item" href="#" data-open-export><span>Export / Print report</span></a>
 
     <div class="sidebar-foot">
       <span id="foot-generated"></span>
@@ -185,6 +189,20 @@ Missing stages:
     and reported rather than stripped — a parser that drops one shortens a coding sequence by a base and
     frameshifts everything downstream.</p>
     <table class="rb" id="parts-table"></table>
+
+    <h2 class="sec-title">Direct plasmid &amp; sequence repositories</h2>
+    <p>Open any repository directly to browse cloning backbones, kits, or primary records, then import into the <a href="plasmid-viewer.html">Plasmid viewer</a> by NCBI accession or <code>.gbk</code> download.</p>
+    <table class="rb">
+      <tr><th>Source</th><th>Focus</th><th>Direct link</th></tr>
+      <tr><td><strong>Addgene Golden Gate Kits</strong></td><td>MoClo, GoldenBraid, YTK, CIDAR modular plasmid kits</td><td><a href="https://www.addgene.org/search/catalog/plasmid-kits/?q=golden+gate" target="_blank" rel="noopener noreferrer">addgene.org/search/catalog/plasmid-kits ↗</a></td></tr>
+      <tr><td><strong>Addgene Plasmid Catalog</strong></td><td>Community cloning vectors, promoters, CRISPR/Cas9 backbones</td><td><a href="https://www.addgene.org/search/catalog/plasmids/" target="_blank" rel="noopener noreferrer">addgene.org/search/catalog/plasmids ↗</a></td></tr>
+      <tr><td><strong>Addgene CRISPR Plasmids</strong></td><td>SpCas9, Cas12a, base/prime editors and plant gRNA vectors</td><td><a href="https://www.addgene.org/crispr/" target="_blank" rel="noopener noreferrer">addgene.org/crispr ↗</a></td></tr>
+      <tr><td><strong>NCBI GenBank (Nucleotide)</strong></td><td>Primary GenBank records (1-click import by accession in viewer)</td><td><a href="https://www.ncbi.nlm.nih.gov/nuccore" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov/nuccore ↗</a></td></tr>
+      <tr><td><strong>SnapGene Plasmid Library</strong></td><td>Annotated cloning, plant binary, and expression vector maps</td><td><a href="https://www.snapgene.com/plasmids" target="_blank" rel="noopener noreferrer">snapgene.com/plasmids ↗</a></td></tr>
+      <tr><td><strong>iGEM Parts Registry</strong></td><td>Standardized biological parts, promoters, terminators, reporters</td><td><a href="https://parts.igem.org/" target="_blank" rel="noopener noreferrer">parts.igem.org ↗</a></td></tr>
+      <tr><td><strong>SEVA Plasmid Database</strong></td><td>Standard European Vector Architecture modular backbones</td><td><a href="https://seva-plasmids.com/" target="_blank" rel="noopener noreferrer">seva-plasmids.com ↗</a></td></tr>
+      <tr><td><strong>REBASE</strong></td><td>Restriction enzyme recognition sequences and cut-site definitions</td><td><a href="https://rebase.neb.com/rebase/rebase.html" target="_blank" rel="noopener noreferrer">rebase.neb.com ↗</a></td></tr>
+    </table>
   </section>
 
   <section class="view" id="view-limits">
@@ -223,9 +241,61 @@ Missing stages:
   </main>
 </div>
 
+<!-- Export / Printable Report Modal -->
+<div class="export-modal-backdrop" id="export-modal" aria-hidden="true" role="dialog" aria-labelledby="export-modal-title">
+  <div class="export-modal">
+    <div class="export-modal-head">
+      <div>
+        <div class="export-modal-title" id="export-modal-title">Export full interactive report</div>
+        <div class="export-modal-sub">Generate a multi-page PDF, print-ready document, or standalone HTML archive directly in your browser.</div>
+      </div>
+      <button type="button" class="export-close-btn" data-close-export aria-label="Close">×</button>
+    </div>
+
+    <div class="export-toolbar-row">
+      <div>
+        <strong>Sections to include</strong> ·
+        <button type="button" class="export-link-btn" id="export-select-core">Core report</button> ·
+        <button type="button" class="export-link-btn" id="export-select-all">Select all</button>
+      </div>
+      <label>PDF page size:
+        <select id="export-page-size" class="export-select">
+          <option value="letter">US Letter (8.5 × 11 in)</option>
+          <option value="a4">A4 (210 × 297 mm)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="export-sections" id="export-sections"></div>
+
+    <div class="export-actions">
+      <button type="button" class="export-action-btn primary" id="btn-export-pdf">Download PDF (.pdf)</button>
+      <button type="button" class="export-action-btn accent" id="btn-export-print">Print / Save as PDF</button>
+      <button type="button" class="export-action-btn" id="btn-export-preview">Preview full document</button>
+      <button type="button" class="export-action-btn" id="btn-export-html">Download printable HTML</button>
+    </div>
+    <div class="export-status" id="export-status" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- Full Printable Document / Preview Container -->
+<div id="cf-print-document" aria-label="Printable full report">
+  <div class="cf-preview-bar" id="cf-preview-bar">
+    <div class="cf-preview-bar-title">CoSE ConstructForge — Full Report Print Preview</div>
+    <div class="cf-preview-bar-actions">
+      <button type="button" class="primary" id="preview-btn-pdf">Download PDF</button>
+      <button type="button" id="preview-btn-print">Print / Save as PDF</button>
+      <button type="button" id="preview-btn-html">Download HTML</button>
+      <button type="button" id="preview-btn-close">← Back to report</button>
+    </div>
+  </div>
+  <article class="cf-preview-sheet" id="cf-preview-content"></article>
+</div>
+
 <script src="data/enzymes.js"></script>
 <script src="data/constructs.js"></script>
 <script src="data/sequences.js"></script>
+<script src="js/report-export.js"></script>
 <script>
 (function () {
   "use strict";
@@ -399,7 +469,10 @@ Missing stages:
     h += '<div class="callout"><div class="callout-head">The number that does not move — ' +
          F.lines_to_screen + " lines to screen</div><p>" + esc(F.invariant) + "</p></div>";
     h += "<p class=\"muted\">Sources: " + F.sources.map(function (s) {
-           return esc(s.doi || s.accession) + " (verified " + esc(s.verified) + ")";
+           var ref = s.doi
+             ? '<a href="https://doi.org/' + String(s.doi).split("/").map(encodeURIComponent).join("/") + '" target="_blank" rel="noopener noreferrer">' + esc(s.doi) + ' ↗</a>'
+             : '<a href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(s.accession) + '" target="_blank" rel="noopener noreferrer">' + esc(s.accession) + ' ↗</a>';
+           return ref + " (verified " + esc(s.verified) + ")";
          }).join(" · ") + "</p>";
     fb.innerHTML = h;
   }
@@ -422,8 +495,11 @@ Missing stages:
       var amb = (r.ambiguous || []).map(function (a) {
         return a.position + " " + a.code;
       }).join(", ") || "—";
-      pt += "<tr><td><strong>" + esc(r.id) + "</strong></td><td><code>" + esc(r.accession) +
-            "</code></td><td><em>" + esc(r.organism || "—") + "</em></td><td>" + esc(amb) + "</td><td>" +
+      var accLink = r.accession
+        ? '<a href="https://www.ncbi.nlm.nih.gov/nuccore/' + encodeURIComponent(r.accession) + '" target="_blank" rel="noopener noreferrer"><code>' + esc(r.accession) + '</code> ↗</a>'
+        : "—";
+      pt += "<tr><td><strong>" + esc(r.id) + "</strong></td><td>" + accLink +
+            "</td><td><em>" + esc(r.organism || "—") + "</em></td><td>" + esc(amb) + "</td><td>" +
             (r.synthesis_ready ? '<span class="verdict ok">yes</span>'
                                : '<span class="verdict no">no</span>') + "</td></tr>";
     });
